@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - TravelBloom</title>
+    <style>
+        /* Reset and basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 2rem;
+        }
+
+        nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        /* Search Bar (for consistency) */
+        .search-container {
+            background-color: #34495e;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 80px; /* Account for fixed nav */
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input[type="text"] {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Hero Content Section */
+        .content-section {
+            position: relative;
+            min-height: 60vh;
+            background-image: url('https://via.placeholder.com/1920x1080?text=Contact+TravelBloom'); /* Replace with actual image URL, e.g., a scenic travel contact image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+
+        .content-section > * {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .headline {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Contact Form */
+        .contact-content {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+        }
+
+        .contact-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .contact-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        form label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form input[type="email"]:focus,
+        form textarea:focus {
+            border-color: #3498db;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        form button {
+            padding: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            align-self: flex-start;
+        }
+
+        form button:hover {
+            background-color: #2980b9;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* Social Media Links (for additional contact options) */
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding: 2rem;
+            background-color: #34495e;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .headline {
+                font-size: 2rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+
+            .contact-content {
+                padding: 2rem 1rem;
+            }
+
+            form {
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search Bar (for consistency) -->
+    <section class="search-container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for destinations or keywords...">
+            <button onclick="window.location.href='index.html'">Search on Home</button>
+        </div>
+    </section>
+
+    <!-- Hero Content Section -->
+    <section class="content-section">
+        <h1 class="headline">Get in Touch with TravelBloom</h1>
+        <p class="description">We're here to help plan your dream trip. Reach out via the form below or connect with us on social media.</p>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-content">
+        <h2>Send Us a Message</h2>
+        <p>Whether you have questions about destinations, bookings, or partnerships, our team responds within 24 hours.</p>
+        <form id="contact-form">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+            <div class="error" id="name-error">Name is required.</div>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <div class="error" id="email-error">A valid email is required.</div>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+            <div class="error" id="subject-error">Subject is required.</div>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            <div class="error" id="message-error">Message is required.</div>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Social Media Links (Alternative Contact) -->
+    <section class="social-links">
+        <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+        <a href="https://twitter.com" target="_blank">🐦 Twitter</a>
+        <a href="https://instagram.com" target="_blank">📷 Instagram</a>
+        <p style="color: white; margin-left: 1rem; align-self: center;">Or message us directly on social media!</p>
+    </section>
+
+    <script>
+        // Dynamic Form Validation and Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Reset errors
+            const errors = document.querySelectorAll('.error');
+            errors.forEach(error => error.style.display = 'none');
+
+            let isValid = true;
+
+            // Validate name
+            if (!name) {
+                document.getElementById('name-error').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('email-error').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate subject
+            if (!subject) {
+                document.getElementById('subject-error').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate message
+            if (!message) {
+                document.getElementById('message-error').style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Simulate form submission (in production, send to backend/API)
+                alert(`Thank you, ${name}! Your message about "${subject}" has been sent. We'll reply soon.`);
+                this.reset(); // Clear form
+            }
+        });
+
+        // Handle Enter key in search input (redirect to home)
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

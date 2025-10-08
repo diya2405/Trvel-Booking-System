@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelBloom - Discover Your Next Adventure</title>
+    <style>
+        /* Reset and basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 2rem;
+        }
+
+        nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #3498db;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background-color: #34495e;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 80px; /* Account for fixed nav */
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input[type="text"] {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            padding: 0.75rem 1.5rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Content Section */
+        .content-section {
+            position: relative;
+            height: 100vh;
+            background-image: url('https://via.placeholder.com/1920x1080?text=Enticing+Travel+Background'); /* Replace with actual image URL */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+
+        .content-section > * {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .headline {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .book-now-btn {
+            padding: 1rem 2rem;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .book-now-btn:hover {
+            background-color: #c0392b;
+        }
+
+        /* Social Media Links */
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Search Results Section */
+        #search-results {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .result-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .result-item button {
+            padding: 0.5rem 1rem;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .headline {
+                font-size: 2rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Search Bar -->
+    <section class="search-container">
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for destinations or keywords... (e.g., Paris, beach vacation)">
+            <button onclick="performSearch()">Search</button>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <h1 class="headline">Discover Your Next Adventure with TravelBloom</h1>
+        <p class="description">Embark on a journey of cultural exploration and unforgettable experiences. From hidden gems to iconic landmarks, let us guide you to your perfect destination.</p>
+
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank">📘</a>
+            <a href="https://twitter.com" target="_blank">🐦</a>
+            <a href="https://instagram.com" target="_blank">📷</a>
+        </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section id="search-results">
+        <h2>Search Recommendations</h2>
+        <div id="results-container"></div>
+    </section>
+
+    <script>
+        // Dynamic Search Functionality
+        function performSearch() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('results-container');
+            const resultsSection = document.getElementById('search-results');
+
+            if (!query) {
+                alert('Please enter a destination or keyword.');
+                return;
+            }
+
+            // Simulated search results (in a real app, this would fetch from an API)
+            const mockResults = {
+                'paris': [
+                    { title: 'Eiffel Tower Tour', description: 'Iconic views and French cuisine.' },
+                    { title: 'Louvre Museum', description: 'Explore world-famous art collections.' }
+                ],
+                'beach': [
+                    { title: 'Bali Beaches', description: 'Relax on pristine sands in Indonesia.' },
+                    { title: 'Maldives Resort', description: 'Luxury overwater bungalows.' }
+                ],
+                'default': [
+                    { title: 'General Recommendation', description: 'Try searching for "Paris" or "beach" for tailored suggestions.' }
+                ]
+            };
+
+            let results = mockResults[query] || mockResults['default'];
+
+            // Clear previous results
+            resultsContainer.innerHTML = '';
+
+            // Display results
+            results.forEach(result => {
+                const resultDiv = document.createElement('div');
+                resultDiv.classList.add('result-item');
+                resultDiv.innerHTML = `
+                    <h3>${result.title}</h3>
+                    <p>${result.description}</p>
+                    <button onclick="bookThis('${result.title}')">Book This</button>
+                `;
+                resultsContainer.appendChild(resultDiv);
+            });
+
+            // Show results section
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Simulated booking function
+        function bookThis(title) {
+  window.location.href = "form.html";
+}
+
+
+        // Handle Enter key in search input
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+    </script>
+
+    <div id="popup" style="display:none;position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);
+  padding:20px;background:#88ffa0;border-radius:8px;font-size:18px;z-index:999;">
+  Booked successfully!
+</div>
+<script>
+  window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('booked') === '1') {
+      document.getElementById('popup').style.display = 'block';
+      setTimeout(function() {
+        document.getElementById('popup').style.display = 'none';
+        // Remove the query parameter without reloading
+        window.history.replaceState({}, document.title, location.pathname);
+      }, 2000); // Hide after 2 seconds
+    }
+  }
+</script>
+
+</body>
+</html>
